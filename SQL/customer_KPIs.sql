@@ -30,12 +30,13 @@ ORDER BY d.year, d.month;
 WITH repeat_customers AS (
     SELECT c.customerid,
             c.customer_key, 
+            r.date_key,
             COUNT(DISTINCT(r.invoice_key)) AS order_count
     FROM analytics.row_types r 
     LEFT JOIN analytics.dim_customer c
     ON r.customer_key = c.customer_key
     WHERE row_type = 'Sale'
-    GROUP BY c.customerid,c.customer_key
+    GROUP BY c.customerid,c.customer_key, r.date_key
 )
 SELECT d.year,
         d.quarter AS quarter,
@@ -43,11 +44,9 @@ SELECT d.year,
         COUNT(*) FILTER (WHERE rc.order_count >= 2) AS repeat_customers,
         ROUND(100.0 * COUNT(*) FILTER (WHERE rc.order_count >= 2)
              / NULLIF(COUNT(*), 0), 2) AS repeat_customer_rate_pct
-FROM analytics.row_types r 
-LEFT JOIN repeat_customers rc
-ON r.customer_key = rc.customer_key
+FROM repeat_customers rc 
 LEFT JOIN analytics.dim_date d 
-ON r.date_key = d.date_key
+ON rc.date_key = d.date_key
 GROUP BY d.year, d.quarter
 ORDER BY d.year, d.quarter;
 

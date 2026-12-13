@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8' ?>
 
-<!-- build 20262.26.0819.2015                               -->
-<workbook _.fcp.WorkbookFingerprinting.true...author-id='dfbea652d7b28b9242fb248ce2eb7c8f91629616c748c658b80d25f0151a8d55' _.fcp.WorkbookFingerprinting.true...creator-author-id='dfbea652d7b28b9242fb248ce2eb7c8f91629616c748c658b80d25f0151a8d55' _.fcp.WorkbookFingerprinting.true...creator-license-type='free' _.fcp.WorkbookFingerprinting.true...creator-machine-id='fb7f6d91fef444ec35f57322bf9eb6279923e2f9379ffd7713a66cabca16f93c' _.fcp.WorkbookFingerprinting.true...license-type='free' _.fcp.WorkbookFingerprinting.true...machine-id='fb7f6d91fef444ec35f57322bf9eb6279923e2f9379ffd7713a66cabca16f93c' original-version='18.1' source-build='2026.2.2 (20262.26.0819.2015)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+<!-- build 20263.26.1110.1931                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='dfbea652d7b28b9242fb248ce2eb7c8f91629616c748c658b80d25f0151a8d55' _.fcp.WorkbookFingerprinting.true...creator-author-id='dfbea652d7b28b9242fb248ce2eb7c8f91629616c748c658b80d25f0151a8d55' _.fcp.WorkbookFingerprinting.true...creator-license-type='free' _.fcp.WorkbookFingerprinting.true...creator-machine-id='fb7f6d91fef444ec35f57322bf9eb6279923e2f9379ffd7713a66cabca16f93c' _.fcp.WorkbookFingerprinting.true...license-type='free' _.fcp.WorkbookFingerprinting.true...machine-id='fb7f6d91fef444ec35f57322bf9eb6279923e2f9379ffd7713a66cabca16f93c' original-version='18.1' source-build='2026.3.1 (20263.26.1110.1931)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
   <document-format-change-manifest>
     <AccessibleZoneTabOrder />
     <AnimationOnByDefault />
@@ -15,6 +15,8 @@
     <SheetIdentifierTracking />
     <WindowsPersistSimpleIdentifiers />
     <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+    <WorksheetBackgroundTransparency />
+    <ZoneBackgroundTransparency />
   </document-format-change-manifest>
   <preferences>
     <preference name='ui.encoding.shelf.height' value='24' />
@@ -495,6 +497,24 @@
       <column caption='Return Rate' datatype='real' name='[Calculation_1319693573869568]' role='measure' type='quantitative'>
         <calculation class='tableau' formula='ROUND(-SUM(IF [row_type] = &apos;Customer return&apos; THEN [linetotal] END)&#13;&#10;/ SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END),2)' />
       </column>
+      <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='LEFT([month_name],3)' />
+      </column>
+      <column caption='Active Customers' datatype='integer' name='[Calculation_1870275217297409]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD(IF [row_type]= &apos;Sale&apos; and NOT ISNULL([customerid]) THEN [customerid] END)' />
+      </column>
+      <column caption='Revenue Per Customer' datatype='real' name='[Calculation_1870275219083266]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='[Calculation_1870275219357699] / [Calculation_1870275217297409]' />
+      </column>
+      <column caption='Gross Revenue without null IDs' datatype='real' name='[Calculation_1870275219357699]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos;AND NOT ISNULL([customerid]) THEN [linetotal] END)' />
+      </column>
+      <column caption='level-of-order' datatype='integer' name='[Calculation_1870275221454852]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{ FIXED [customerid]: COUNTD(IF [row_type] = &apos;Sales&apos; THEN [invoiceno] END) }' />
+      </column>
+      <column caption='Repeat Customer Rate' datatype='real' name='[Calculation_1870275222151173]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD(IF [Calculation_1870275221454852] &gt;= 2 THEN [customerid] END)&#13;&#10;/&#13;&#10;COUNTD(IF NOT ISNULL([customerid]) AND [Calculation_1870275221454852] &gt;= 1 THEN [customerid] END)' />
+      </column>
       <column caption='Gross Revenue' datatype='real' name='[Calculation_2239222877634561]' role='measure' type='quantitative'>
         <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END)' />
       </column>
@@ -544,27 +564,38 @@
       <column caption='Stockcode' datatype='string' name='[stockcode]' role='dimension' type='nominal' />
       <column caption='Unitprice' datatype='real' name='[unitprice]' role='measure' type='quantitative' />
       <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+      <column-instance column='[month]' derivation='None' name='[none:month:ok]' pivot='key' type='ordinal' />
       <column-instance column='[year]' derivation='None' name='[none:year:ok]' pivot='key' type='ordinal' />
       <column-instance column='[Calculation_0063222433935361]' derivation='User' name='[usr:Calculation_0063222433935361:qk]' pivot='key' type='quantitative'>
         <table-calc ordering-type='Rows' />
         <table-calc field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Calculation_0063222433681408]' ordering-type='Rows' />
       </column-instance>
       <column-instance column='[Calculation_2239222877634561]' derivation='User' name='[usr:Calculation_2239222877634561:qk]' pivot='key' type='quantitative' />
+      <group caption='Action (Month)' hidden='true' name='[Action (Month)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[none:month:ok]' />
+        </groupfilter>
+      </group>
+      <group caption='Action (month_short)' hidden='true' name='[Action (month_short)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[Calculation_1870275205603328]' />
+        </groupfilter>
+      </group>
       <group caption='Year Set' name='[Year Set]' name-style='unqualified' user:ui-builder='filter-group'>
         <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
           <groupfilter function='member' level='[none:year:ok]' member='2010' />
           <groupfilter function='member' level='[none:year:ok]' member='2011' />
         </groupfilter>
       </group>
-      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' rowDisplayCount='100' show-structure='true' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' rowDisplayCount='100' show-aliased-fields='true' show-structure='true' />
       <style>
         <style-rule element='mark'>
           <encoding attr='color' field='[:Measure Names]' type='palette'>
-            <map to='#4e79a7'>
-              <bucket>&quot;[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]&quot;</bucket>
-            </map>
-            <map to='#f28e2b'>
+            <map to='#665c5a'>
               <bucket>&quot;[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]&quot;</bucket>
+            </map>
+            <map to='#95cecf'>
+              <bucket>&quot;[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]&quot;</bucket>
             </map>
           </encoding>
         </style-rule>
@@ -573,6 +604,22 @@
         <semantic-value key='[Country].[Name]' value='&quot;Czechia&quot;' />
       </semantic-values>
       <date-options start-of-week='monday' />
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='fact_key' />
+        <field-sort-custom-order field='invoice_key' />
+        <field-sort-custom-order field='stock_key' />
+        <field-sort-custom-order field='description' />
+        <field-sort-custom-order field='quantity' />
+        <field-sort-custom-order field='date_key' />
+        <field-sort-custom-order field='unitprice' />
+        <field-sort-custom-order field='customer_key' />
+        <field-sort-custom-order field='country_key' />
+        <field-sort-custom-order field='linetotal' />
+        <field-sort-custom-order field='stockcode' />
+        <field-sort-custom-order field='customerid' />
+        <field-sort-custom-order field='invoiceno' />
+        <field-sort-custom-order field='row_type' />
+      </field-sort-info>
       <object-graph>
         <objects>
           <object caption='dim_country' id='dim_country (analytics.dim_country)_B431DCF3FD6543738660081C97582EE0'>
@@ -651,13 +698,29 @@
       </object-graph>
     </datasource>
   </datasources>
+  <actions>
+    <action caption='Filter 1 (generated)' name='[Action1_3EBC02C999D34F2F9493232F9BA5D41D]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Executive Dashboard' type='sheet' worksheet='Month-Over-Month and Revenue' />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value='Executive Dashboard' />
+      </command>
+    </action>
+    <action caption='Filter 1 (generated) 1' name='[Action2_26C0AADCFCF44789BFC8A25A6BF28941]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Customer Dashboard' type='sheet' worksheet='Month-Over-Month and Revenue' />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value='Customer Dashboard' />
+      </command>
+    </action>
+  </actions>
   <worksheets>
     <worksheet name='AOV'>
       <layout-options>
         <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='14'>AOV</run>
-          </formatted-text>
+          <formatted-text />
         </title>
       </layout-options>
       <table>
@@ -666,6 +729,9 @@
             <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
           </datasources>
           <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='LEFT([month_name],3)' />
+            </column>
             <column caption='Gross Revenue' datatype='real' name='[Calculation_2239222877634561]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END)' />
             </column>
@@ -682,12 +748,13 @@
             <column-instance column='[country]' derivation='None' name='[none:country:nk]' pivot='key' type='nominal' />
             <column-instance column='[month_name]' derivation='None' name='[none:month_name:nk]' pivot='key' type='nominal' />
             <column-instance column='[quarter]' derivation='None' name='[none:quarter:qk]' pivot='key' type='quantitative' />
-            <column-instance column='[year]' derivation='None' name='[none:year:qk]' pivot='key' type='quantitative' />
             <column caption='Quarter' datatype='integer' name='[quarter]' role='dimension' type='quantitative' />
             <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
             <column-instance column='[Calculation_2239222891991045]' derivation='User' name='[usr:Calculation_2239222891991045:qk]' pivot='key' type='quantitative' />
-            <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
           </datasource-dependencies>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]'>
+            <groupfilter function='level-members' level='[Calculation_1870275205603328]' user:ui-action-filter='[Action1_3EBC02C999D34F2F9493232F9BA5D41D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
           <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]'>
             <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
               <groupfilter function='member' level='[none:country:nk]' member='&quot;Australia&quot;' />
@@ -748,15 +815,11 @@
             <min>1</min>
             <max>4</max>
           </filter>
-          <filter class='quantitative' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:qk]' included-values='in-range'>
-            <min>2010</min>
-            <max>2011</max>
-          </filter>
           <slices>
-            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:qk]</column>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:month_name:nk]</column>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:quarter:qk]</column>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]</column>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]</column>
           </slices>
           <aggregation value='true' />
         </view>
@@ -767,6 +830,10 @@
             <format attr='font-weight' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222891991045:qk]' value='bold' />
             <format attr='text-align' value='center' />
             <format attr='vertical-align' value='center' />
+            <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222891991045:qk]' value='c&quot;£&quot;#,##0.0;-&quot;£&quot;#,##0.0' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#f5f5f5' />
           </style-rule>
         </style>
         <panes>
@@ -778,6 +845,13 @@
             <encodings>
               <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222891991045:qk]' />
             </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold='true' fontcolor='#26797a' fontname='Tableau Regular' fontsize='8'>Average Order Value</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#1b1b1b' fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222891991045:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
@@ -791,12 +865,69 @@
       </table>
       <simple-id uuid='{2CDFADB9-FAA5-4FA1-98CA-8398323B95F0}' />
     </worksheet>
+    <worksheet name='Active Customer'>
+      <layout-options>
+        <title>
+          <formatted-text />
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='Active Customers' datatype='integer' name='[Calculation_1870275217297409]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNTD(IF [row_type]= &apos;Sale&apos; and NOT ISNULL([customerid]) THEN [customerid] END)' />
+            </column>
+            <column caption='Customerid' datatype='string' name='[customerid]' role='dimension' type='nominal' />
+            <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1870275217297409]' derivation='User' name='[usr:Calculation_1870275217297409:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='table'>
+            <format attr='background-color' value='#f5f5f5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275217297409:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#26797a' fontname='Tableau Regular' fontsize='8'>Active Customers</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#1b1b1b' fontname='Tableau Medium' fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275217297409:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='center' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{8F34821A-BF4A-4821-9BE5-73867BB24B39}' />
+    </worksheet>
     <worksheet name='Gross Revenue'>
       <layout-options>
         <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='18'>Gross Revenue</run>
-          </formatted-text>
+          <formatted-text />
         </title>
       </layout-options>
       <table>
@@ -818,6 +949,7 @@
           <style-rule element='cell'>
             <format attr='text-align' value='center' />
             <format attr='vertical-align' value='center' />
+            <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]' value='c&quot;£&quot;#,##0.0;-&quot;£&quot;#,##0.0' />
           </style-rule>
           <style-rule element='worksheet'>
             <format attr='font-size' value='20' />
@@ -834,7 +966,17 @@
             <encodings>
               <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]' />
             </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontalignment='2' fontname='Tableau Medium' fontsize='18'>GROSS REVENUE</run>
+                <run fontalignment='2'>Æ&#10;</run>
+                <run fontalignment='2' fontcolor='#000000' fontsize='16'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
             <style>
+              <style-rule element='cell'>
+                <format attr='wrap' value='auto' />
+              </style-rule>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
                 <format attr='mark-labels-cull' value='true' />
@@ -851,7 +993,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='18'>Month-Over-Month and Revenue</run>
+            <run bold='true' fontalignment='1' fontcolor='#26797a' fontname='Tableau Regular' fontsize='12'>MONTHLY REVENUE AND MONTH-OVER-MONTH GROWTH</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -871,35 +1013,105 @@
                 <table-calc ordering-type='Rows' />
               </calculation>
             </column>
+            <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='LEFT([month_name],3)' />
+            </column>
             <column caption='Gross Revenue' datatype='real' name='[Calculation_2239222877634561]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END)' />
             </column>
+            <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
             <column caption='Linetotal' datatype='real' name='[linetotal]' role='measure' type='quantitative' />
-            <column caption='Month' datatype='integer' name='[month]' role='dimension' type='quantitative' />
-            <column-instance column='[month]' derivation='None' name='[none:month:qk]' pivot='key' type='quantitative' />
+            <column caption='Month Name' datatype='string' name='[month_name]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1870275205603328]' derivation='None' name='[none:Calculation_1870275205603328:nk]' pivot='key' type='nominal' />
+            <column-instance column='[country]' derivation='None' name='[none:country:nk]' pivot='key' type='nominal' />
+            <column-instance column='[year]' derivation='None' name='[none:year:ok]' pivot='key' type='ordinal' />
             <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
             <column-instance column='[Calculation_0063222433935361]' derivation='User' name='[usr:Calculation_0063222433935361:qk]' pivot='key' type='quantitative'>
               <table-calc ordering-type='Rows' />
               <table-calc field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Calculation_0063222433681408]' ordering-type='Rows' />
             </column-instance>
             <column-instance column='[Calculation_2239222877634561]' derivation='User' name='[usr:Calculation_2239222877634561:qk]' pivot='key' type='quantitative' />
+            <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
           </datasource-dependencies>
           <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]'>
             <groupfilter function='level-members' level='[:Measure Names]' />
           </filter>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]'>
+            <groupfilter function='level-members' level='[none:Calculation_1870275205603328:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Australia&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Austria&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Bahrain&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Belgium&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Brazil&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Canada&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Channel Islands&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Cyprus&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Czech Republic&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Denmark&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;EIRE&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;European Community&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Finland&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;France&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Germany&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Greece&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Hong Kong&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Iceland&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Israel&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Italy&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Japan&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Lebanon&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Lithuania&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Malta&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Netherlands&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Norway&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Poland&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Portugal&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;RSA&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Saudi Arabia&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Singapore&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Spain&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Sweden&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Switzerland&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;United Arab Emirates&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;United Kingdom&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;Unspecified&quot;' />
+              <groupfilter function='member' level='[none:country:nk]' member='&quot;USA&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:ok]'>
+            <groupfilter function='member' level='[none:year:ok]' member='2011' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
           <filter class='quantitative' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]' included-values='non-null' />
           <slices>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]</column>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:ok]</column>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]</column>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]</column>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]</column>
           </slices>
           <aggregation value='true' />
         </view>
         <style>
-          <style-rule element='axis'>
-            <encoding attr='space' class='0' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]' field-type='quantitative' fold='true' scope='rows' type='space' />
-          </style-rule>
           <style-rule element='cell'>
             <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]' value='p0.0%' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='display' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]' value='true' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='color' value='#26797a' />
+            <format attr='font-weight' value='bold' />
+          </style-rule>
+          <style-rule element='quick-filter'>
+            <format attr='border-style' value='solid' />
+            <format attr='border-color' value='#26797a' />
+            <format attr='background-color' value='#f5f5f5' />
+          </style-rule>
+          <style-rule element='tooltip'>
+            <format attr='background-color' value='#ffffff' />
           </style-rule>
         </style>
         <panes>
@@ -908,12 +1120,22 @@
               <breakdown value='auto' />
             </view>
             <mark class='Automatic' />
-            <encodings>
-              <color column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]' />
-            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Month:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Gross Revenue:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>MoM Growth%:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
             <style>
               <style-rule element='mark'>
                 <format attr='line-interpolation' value='linear' />
+                <format attr='mark-labels-cull' value='false' />
               </style-rule>
             </style>
           </pane>
@@ -921,17 +1143,29 @@
             <view>
               <breakdown value='auto' />
             </view>
-            <mark class='Automatic' />
+            <mark class='Line' />
             <mark-sizing mark-sizing-setting='marks-scaling-off' />
-            <encodings>
-              <color column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]' />
-            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Month:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Gross Revenue:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>MoM Growth%:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
             <style>
               <style-rule element='mark'>
-                <format attr='line-interpolation' value='linear' />
                 <format attr='size' value='1.8790607452392578' />
+                <format attr='mark-labels-show' value='true' />
+                <format attr='line-interpolation' value='linear' />
                 <format attr='mark-markers-mode' value='all' />
                 <format attr='mark-transparency' value='208' />
+                <format attr='mark-color' value='#79706e' />
+                <format attr='mark-labels-cull' value='false' />
               </style-rule>
             </style>
           </pane>
@@ -940,29 +1174,40 @@
               <breakdown value='auto' />
             </view>
             <mark class='Bar' />
-            <mark-sizing custom-mark-size-in-axis-units='1.0' mark-alignment='mark-alignment-left' mark-sizing-setting='marks-scaling-on' use-custom-mark-size='false' />
-            <encodings>
-              <color column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]' />
-            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run fontcolor='#757575'>Month:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>Gross Revenue:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#757575'>MoM Growth%:&#9;</run>
+                <run bold='true'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
             <style>
               <style-rule element='mark'>
                 <format attr='size' value='1.9890055656433105' />
                 <format attr='line-interpolation' value='linear' />
+                <format attr='mark-color' value='#a1d5d2' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='mark-labels-show' value='false' />
+                <format attr='has-stroke' value='true' />
+                <format attr='stroke-color' value='#bce4e8' />
               </style-rule>
             </style>
           </pane>
         </panes>
         <rows>([federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk] + [federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_0063222433935361:qk])</rows>
-        <cols>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:month:qk]</cols>
+        <cols>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]</cols>
       </table>
       <simple-id uuid='{0E5CB1A6-7DF9-453C-ABA5-E7BBB58A83AF}' />
     </worksheet>
     <worksheet name='Net Revenue'>
       <layout-options>
         <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='14'>Net Revenue</run>
-          </formatted-text>
+          <formatted-text />
         </title>
       </layout-options>
       <table>
@@ -971,6 +1216,9 @@
             <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
           </datasources>
           <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='LEFT([month_name],3)' />
+            </column>
             <column caption='Gross Revenue' datatype='real' name='[Calculation_2239222877634561]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END)' />
             </column>
@@ -981,9 +1229,17 @@
               <calculation class='tableau' formula='[Calculation_2239222877634561] + [Calculation_2239222879268866]' />
             </column>
             <column caption='Linetotal' datatype='real' name='[linetotal]' role='measure' type='quantitative' />
+            <column caption='Month Name' datatype='string' name='[month_name]' role='dimension' type='nominal' />
             <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_2239222877634561]' derivation='User' name='[usr:Calculation_2239222877634561:qk]' pivot='key' type='quantitative' />
             <column-instance column='[Calculation_2239222879653891]' derivation='User' name='[usr:Calculation_2239222879653891:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]'>
+            <groupfilter function='level-members' level='[Calculation_1870275205603328]' user:ui-action-filter='[Action1_3EBC02C999D34F2F9493232F9BA5D41D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]</column>
+          </slices>
           <aggregation value='true' />
         </view>
         <style>
@@ -993,6 +1249,8 @@
             <format attr='border-color' value='#333333' />
             <format attr='border-width' value='0' />
             <format attr='border-style' value='none' />
+            <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]' value='c&quot;£&quot;#,##0,,.0M;-&quot;£&quot;#,##0,,.0M' />
+            <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222879653891:qk]' value='c&quot;£&quot;#,##0,,.0M;-&quot;£&quot;#,##0,,.0M' />
           </style-rule>
           <style-rule element='pane'>
             <format attr='border-color' value='#333333' />
@@ -1001,6 +1259,7 @@
           </style-rule>
           <style-rule element='table'>
             <format attr='band-size' scope='rows' value='0' />
+            <format attr='background-color' value='#f5f5f5' />
           </style-rule>
           <style-rule element='worksheet'>
             <format attr='font-size' value='20' />
@@ -1023,24 +1282,31 @@
             <view>
               <breakdown value='auto' />
             </view>
-            <mark class='Shape' />
+            <mark class='Text' />
             <mark-sizing mark-sizing-setting='marks-scaling-off' />
             <encodings>
               <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222879653891:qk]' />
+              <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]' />
             </encodings>
             <customized-label>
               <formatted-text>
-                <run>Net Revenue&#10;&#10;</run>
-                <run fontcolor='#000000'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222879653891:qk]>]]></run>
+                <run fontcolor='#26797a' fontname='Tableau Regular' fontsize='8'>Net Revenue</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#000000' fontname='Tableau Medium' fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222879653891:qk]>]]></run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#26797a' fontname='Tableau Light' fontsize='8'>Gross Revenue</run>
+                <run fontcolor='#26797a' fontsize='8'>Æ </run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#000000' fontsize='8'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222877634561:qk]>]]></run>
               </formatted-text>
             </customized-label>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-cull' value='true' />
                 <format attr='mark-labels-show' value='true' />
-                <format attr='mark-color' value='#ffffff' />
                 <format attr='size' value='1' />
                 <format attr='shape' value=':filled/square' />
+                <format attr='mark-color' value='#ffffff' />
               </style-rule>
             </style>
           </pane>
@@ -1053,9 +1319,7 @@
     <worksheet name='Number of Orders'>
       <layout-options>
         <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='14'>Number of Orders</run>
-          </formatted-text>
+          <formatted-text />
         </title>
       </layout-options>
       <table>
@@ -1064,13 +1328,23 @@
             <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
           </datasources>
           <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='LEFT([month_name],3)' />
+            </column>
             <column caption='Number of Orders' datatype='integer' name='[Calculation_2239222890729476]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='COUNTD(IF [row_type] = &apos;Sale&apos; THEN [invoiceno (dim_invoice)] END)' />
             </column>
             <column caption='Invoiceno (Dim Invoice)' datatype='string' name='[invoiceno (dim_invoice)]' role='dimension' type='nominal' />
+            <column caption='Month Name' datatype='string' name='[month_name]' role='dimension' type='nominal' />
             <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
             <column-instance column='[Calculation_2239222890729476]' derivation='User' name='[usr:Calculation_2239222890729476:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]'>
+            <groupfilter function='level-members' level='[Calculation_1870275205603328]' user:ui-action-filter='[Action1_3EBC02C999D34F2F9493232F9BA5D41D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]</column>
+          </slices>
           <aggregation value='true' />
         </view>
         <style>
@@ -1080,6 +1354,9 @@
             <format attr='font-weight' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222890729476:qk]' value='bold' />
             <format attr='text-align' value='center' />
             <format attr='vertical-align' value='center' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#f5f5f5' />
           </style-rule>
         </style>
         <panes>
@@ -1091,6 +1368,13 @@
             <encodings>
               <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222890729476:qk]' />
             </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#26797a' fontname='Tableau Regular' fontsize='8'>Number of Orders</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#1b1b1b' fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_2239222890729476:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
@@ -1104,12 +1388,53 @@
       </table>
       <simple-id uuid='{A64C2D55-C886-404E-9AC2-9541A94B250E}' />
     </worksheet>
+    <worksheet name='Repeating Customers'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='level-of-order' datatype='integer' name='[Calculation_1870275221454852]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='{ FIXED [customerid]: COUNTD(IF [row_type] = &apos;Sales&apos; THEN [invoiceno] END) }' />
+            </column>
+            <column caption='Repeat Customer Rate' datatype='real' name='[Calculation_1870275222151173]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNTD(IF [Calculation_1870275221454852] &gt;= 2 THEN [customerid] END)&#13;&#10;/&#13;&#10;COUNTD(IF NOT ISNULL([customerid]) AND [Calculation_1870275221454852] &gt;= 1 THEN [customerid] END)' />
+            </column>
+            <column caption='Customerid' datatype='string' name='[customerid]' role='dimension' type='nominal' />
+            <column caption='Invoiceno' datatype='string' name='[invoiceno]' role='dimension' type='nominal' />
+            <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1870275222151173]' derivation='User' name='[usr:Calculation_1870275222151173:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275222151173:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{2EBFB33E-70FE-421F-AB56-FE56EDD85497}' />
+    </worksheet>
     <worksheet name='Return Rate'>
       <layout-options>
         <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='18'>Return Rate</run>
-          </formatted-text>
+          <formatted-text />
         </title>
       </layout-options>
       <table>
@@ -1121,12 +1446,18 @@
             <column caption='Return Rate' datatype='real' name='[Calculation_1319693573869568]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='ROUND(-SUM(IF [row_type] = &apos;Customer return&apos; THEN [linetotal] END)&#13;&#10;/ SUM(IF [row_type] = &apos;Sale&apos; THEN [linetotal] END),2)' />
             </column>
+            <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='LEFT([month_name],3)' />
+            </column>
             <column caption='Linetotal' datatype='real' name='[linetotal]' role='measure' type='quantitative' />
             <column caption='Month Name' datatype='string' name='[month_name]' role='dimension' type='nominal' />
             <column-instance column='[month_name]' derivation='None' name='[none:month_name:nk]' pivot='key' type='nominal' />
             <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
             <column-instance column='[Calculation_1319693573869568]' derivation='User' name='[usr:Calculation_1319693573869568:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
+          <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]'>
+            <groupfilter function='level-members' level='[Calculation_1870275205603328]' user:ui-action-filter='[Action1_3EBC02C999D34F2F9493232F9BA5D41D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
           <filter class='categorical' column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:month_name:nk]'>
             <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
               <groupfilter function='member' level='[none:month_name:nk]' member='&quot;April&quot;' />
@@ -1145,6 +1476,7 @@
           </filter>
           <slices>
             <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:month_name:nk]</column>
+            <column>[federated.1q5v4jw1kycpb611coa6s1a84d6l].[Action (month_short)]</column>
           </slices>
           <aggregation value='true' />
         </view>
@@ -1153,6 +1485,9 @@
             <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1319693573869568:qk]' value='p0.0%' />
             <format attr='text-align' value='center' />
             <format attr='vertical-align' value='center' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#f5f5f5' />
           </style-rule>
           <style-rule element='worksheet'>
             <format attr='font-size' value='20' />
@@ -1169,6 +1504,13 @@
             <encodings>
               <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1319693573869568:qk]' />
             </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#26797a' fontname='Tableau Regular' fontsize='8'>Return Rate</run>
+                <run>Æ&#10;</run>
+                <run fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1319693573869568:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
             <style>
               <style-rule element='mark'>
                 <format attr='mark-labels-show' value='true' />
@@ -1182,13 +1524,6 @@
       <simple-id uuid='{2121ACA1-61C8-40C4-A9E8-8C31306D363E}' />
     </worksheet>
     <worksheet name='Return Values'>
-      <layout-options>
-        <title>
-          <formatted-text>
-            <run fontalignment='1' fontname='Tableau Medium' fontsize='18'>Return Values</run>
-          </formatted-text>
-        </title>
-      </layout-options>
       <table>
         <view>
           <datasources>
@@ -1237,68 +1572,231 @@
       </table>
       <simple-id uuid='{6EF5FE76-CCAE-43DD-BE69-5529FECEE4BF}' />
     </worksheet>
+    <worksheet name='Revenue per Customer'>
+      <layout-options>
+        <title>
+          <formatted-text />
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+            <column caption='Active Customers' datatype='integer' name='[Calculation_1870275217297409]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='COUNTD(IF [row_type]= &apos;Sale&apos; and NOT ISNULL([customerid]) THEN [customerid] END)' />
+            </column>
+            <column caption='Revenue Per Customer' datatype='real' name='[Calculation_1870275219083266]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='[Calculation_1870275219357699] / [Calculation_1870275217297409]' />
+            </column>
+            <column caption='Gross Revenue without null IDs' datatype='real' name='[Calculation_1870275219357699]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM(IF [row_type] = &apos;Sale&apos;AND NOT ISNULL([customerid]) THEN [linetotal] END)' />
+            </column>
+            <column caption='Customerid' datatype='string' name='[customerid]' role='dimension' type='nominal' />
+            <column caption='Linetotal' datatype='real' name='[linetotal]' role='measure' type='quantitative' />
+            <column caption='Row Type' datatype='string' name='[row_type]' role='dimension' type='nominal' />
+            <column-instance column='[Calculation_1870275219083266]' derivation='User' name='[usr:Calculation_1870275219083266:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275219083266:qk]' value='c&quot;£&quot;#,##0,.0K;-&quot;£&quot;#,##0,.0K' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#f5f5f5' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275219083266:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#26797a' fontsize='8'>Revenue per Customer</run>
+                <run>Æ&#10;</run>
+                <run fontcolor='#1b1b1b' fontname='Tableau Medium' fontsize='12'><![CDATA[<[federated.1q5v4jw1kycpb611coa6s1a84d6l].[usr:Calculation_1870275219083266:qk]>]]></run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='vertical-align' value='center' />
+                <format attr='text-align' value='center' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{8AB8B51E-8E74-4F99-9C2F-FC651F12F6BC}' />
+    </worksheet>
   </worksheets>
   <dashboards>
-    <dashboard enable-sort-zone-taborder='true' name='Executive Dashboard'>
+    <dashboard enable-sort-zone-taborder='true' name='Customer Dashboard'>
       <style />
       <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
+      </datasources>
+      <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+        <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+          <calculation class='tableau' formula='LEFT([month_name],3)' />
+        </column>
+        <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+        <column-instance column='[Calculation_1870275205603328]' derivation='None' name='[none:Calculation_1870275205603328:nk]' pivot='key' type='nominal' />
+        <column-instance column='[country]' derivation='None' name='[none:country:nk]' pivot='key' type='nominal' />
+        <column-instance column='[year]' derivation='None' name='[none:year:ok]' pivot='key' type='ordinal' />
+        <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+      </datasource-dependencies>
       <zones>
-        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
-          <zone h='98000' id='18' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
-            <zone h='98000' id='16' type-v2='layout-basic' w='98400' x='800' y='1000'>
-              <zone h='24000' id='12' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
-                <zone h='24000' id='7' type-v2='layout-basic' w='98400' x='800' y='1000'>
-                  <zone h='24000' id='3' name='Net Revenue' w='37397' x='800' y='1000'>
-                    <zone-style>
-                      <format attr='border-color' value='#000000' />
-                      <format attr='border-style' value='none' />
-                      <format attr='border-width' value='0' />
-                      <format attr='margin' value='4' />
-                    </zone-style>
-                  </zone>
-                  <zone h='24000' id='5' name='Number of Orders' w='30500' x='38197' y='1000'>
-                    <zone-style>
-                      <format attr='border-color' value='#000000' />
-                      <format attr='border-style' value='none' />
-                      <format attr='border-width' value='0' />
-                      <format attr='margin' value='4' />
-                    </zone-style>
-                  </zone>
-                  <zone h='24000' id='10' name='AOV' w='30503' x='68697' y='1000'>
-                    <zone-style>
-                      <format attr='border-color' value='#000000' />
-                      <format attr='border-style' value='none' />
-                      <format attr='border-width' value='0' />
-                      <format attr='margin' value='4' />
-                    </zone-style>
+        <zone h='98000' id='48' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+          <zone h='98000' id='45' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='42' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+              <zone h='98000' id='37' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='98000' id='34' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                  <zone h='98000' id='31' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                    <zone h='98000' id='29' type-v2='layout-basic' w='98400' x='800' y='1000'>
+                      <zone h='94000' id='27' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                        <zone h='94000' id='25' type-v2='layout-basic' w='98400' x='800' y='1000'>
+                          <zone h='81125' id='18' param='horz' type-v2='layout-flow' w='98400' x='800' y='13875'>
+                            <zone h='81125' id='16' type-v2='layout-basic' w='98400' x='800' y='13875'>
+                              <zone h='17375' id='12' param='horz' type-v2='layout-flow' w='98400' x='800' y='13875'>
+                                <zone h='17375' id='7' type-v2='layout-basic' w='98400' x='800' y='13875'>
+                                  <zone h='17375' id='5' name='Number of Orders' w='24433' x='50552' y='13875'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#000000' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='17375' id='10' name='AOV' w='24215' x='74985' y='13875'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#000000' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='17375' id='50' name='Active Customer' w='25320' x='800' y='13875'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#444444' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='17375' id='51' name='Revenue per Customer' w='24432' x='26120' y='13875'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#444444' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                </zone>
+                              </zone>
+                              <zone h='63750' id='15' name='Month-Over-Month and Revenue' w='98400' x='800' y='31250'>
+                                <zone-style>
+                                  <format attr='border-color' value='#000000' />
+                                  <format attr='border-style' value='none' />
+                                  <format attr='border-width' value='0' />
+                                  <format attr='margin' value='4' />
+                                </zone-style>
+                              </zone>
+                            </zone>
+                          </zone>
+                          <zone h='7746' id='19' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                            <zone forceUpdate='true' h='7746' id='20' type-v2='text' w='98400' x='800' y='1000'>
+                              <formatted-text>
+                                <run bold='true' fontalignment='1' fontcolor='#ffffff' fontname='Tableau Medium' fontsize='20'>CUSTOMER INSIGHT DASHBOARD</run>
+                              </formatted-text>
+                              <zone-style>
+                                <format attr='border-color' value='#000000' />
+                                <format attr='border-style' value='none' />
+                                <format attr='border-width' value='0' />
+                                <format attr='margin' value='4' />
+                                <format attr='background-color' value='#26797a' />
+                              </zone-style>
+                            </zone>
+                          </zone>
+                          <zone h='5129' id='43' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:ok]' type-v2='filter' values='database' w='32499' x='800' y='8746'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                          <zone h='5129' id='46' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]' type-v2='filter' values='database' w='33301' x='33299' y='8746'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                          <zone h='5129' id='49' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]' type-v2='filter' values='database' w='32600' x='66600' y='8746'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                        </zone>
+                      </zone>
+                      <zone forceUpdate='true' h='4000' id='28' type-v2='text' w='98400' x='800' y='95000'>
+                        <formatted-text>
+                          <run bold='true' fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>NOTE</run>
+                          <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>:Customer metrics cover identified customers only (about 85% of sales revenue).</run>
+                        </formatted-text>
+                        <zone-style>
+                          <format attr='border-color' value='#444444' />
+                          <format attr='border-style' value='none' />
+                          <format attr='border-width' value='0' />
+                          <format attr='margin' value='4' />
+                        </zone-style>
+                      </zone>
+                    </zone>
                   </zone>
                 </zone>
               </zone>
-              <zone h='74000' id='15' name='Month-Over-Month and Revenue' w='98400' x='800' y='25000'>
-                <zone-style>
-                  <format attr='border-color' value='#000000' />
-                  <format attr='border-style' value='none' />
-                  <format attr='border-width' value='0' />
-                  <format attr='margin' value='4' />
-                </zone-style>
-              </zone>
             </zone>
           </zone>
-          <zone-style>
-            <format attr='border-color' value='#000000' />
-            <format attr='border-style' value='none' />
-            <format attr='border-width' value='0' />
-            <format attr='margin' value='8' />
-          </zone-style>
         </zone>
       </zones>
       <devicelayouts>
         <devicelayout auto-generated='true' name='Phone'>
-          <size maxheight='900' minheight='900' sizing-mode='vscroll' />
+          <size maxheight='1250' minheight='1250' sizing-mode='vscroll' />
           <zones>
-            <zone h='100000' id='14' type-v2='layout-basic' w='100000' x='0' y='0'>
-              <zone h='98000' id='13' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
-                <zone fixed-size='280' h='98000' id='3' is-fixed='true' name='Net Revenue' w='37399' x='800' y='1000'>
+            <zone h='100000' id='40' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='39' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone forceUpdate='true' h='7748' id='20' type-v2='text' w='98400' x='800' y='1000'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#ffffff' fontname='Tableau Medium' fontsize='20'>CUSTOMER INSIGHT DASHBOARD</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#26797a' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='147' h='19374' id='5' is-fixed='true' name='Number of Orders' w='23547' x='51444' y='13875'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
                     <format attr='border-style' value='none' />
@@ -1307,7 +1805,7 @@
                     <format attr='padding' value='0' />
                   </zone-style>
                 </zone>
-                <zone fixed-size='280' h='98000' id='5' is-fixed='true' name='Number of Orders' w='30499' x='38199' y='1000'>
+                <zone fixed-size='147' h='19374' id='10' is-fixed='true' name='AOV' w='24209' x='74991' y='13875'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
                     <format attr='border-style' value='none' />
@@ -1316,9 +1814,22 @@
                     <format attr='padding' value='0' />
                   </zone-style>
                 </zone>
-                <zone fixed-size='280' h='98000' id='10' is-fixed='true' name='AOV' w='30502' x='68698' y='1000'>
+                <zone fixed-size='280' h='61749' id='15' is-fixed='true' name='Month-Over-Month and Revenue' w='98400' x='800' y='33249'>
                   <zone-style>
                     <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='4002' id='28' type-v2='text' w='98400' x='800' y='94998'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>NOTE</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>:Customer metrics cover identified customers only (about 85% of sales revenue).</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
                     <format attr='border-style' value='none' />
                     <format attr='border-width' value='0' />
                     <format attr='margin' value='4' />
@@ -1331,6 +1842,236 @@
                 <format attr='border-style' value='none' />
                 <format attr='border-width' value='0' />
                 <format attr='margin' value='8' />
+                <format attr='background-color' value='#f3faf9' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{E102517A-7BFA-4897-B767-61400CA21CE8}' />
+    </dashboard>
+    <dashboard enable-sort-zone-taborder='true' name='Executive Dashboard'>
+      <style />
+      <size maxheight='800' maxwidth='1000' minheight='800' minwidth='1000' />
+      <datasources>
+        <datasource caption='fact_lanternwick_and_co (analytics.fact_lanternwick_and_co)+ (Lanternwick_and_Co)' name='federated.1q5v4jw1kycpb611coa6s1a84d6l' />
+      </datasources>
+      <datasource-dependencies datasource='federated.1q5v4jw1kycpb611coa6s1a84d6l'>
+        <column caption='month_short' datatype='string' name='[Calculation_1870275205603328]' role='dimension' type='nominal'>
+          <calculation class='tableau' formula='LEFT([month_name],3)' />
+        </column>
+        <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+        <column-instance column='[Calculation_1870275205603328]' derivation='None' name='[none:Calculation_1870275205603328:nk]' pivot='key' type='nominal' />
+        <column-instance column='[country]' derivation='None' name='[none:country:nk]' pivot='key' type='nominal' />
+        <column-instance column='[year]' derivation='None' name='[none:year:ok]' pivot='key' type='ordinal' />
+        <column caption='Year' datatype='integer' name='[year]' role='dimension' type='quantitative' />
+      </datasource-dependencies>
+      <zones>
+        <zone h='98000' id='48' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+          <zone h='98000' id='45' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+            <zone h='98000' id='42' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+              <zone h='98000' id='37' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone h='98000' id='34' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                  <zone h='98000' id='31' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                    <zone h='98000' id='29' type-v2='layout-basic' w='98400' x='800' y='1000'>
+                      <zone h='88750' id='27' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                        <zone h='88750' id='25' type-v2='layout-basic' w='98400' x='800' y='1000'>
+                          <zone h='76594' id='18' param='horz' type-v2='layout-flow' w='98400' x='800' y='13156'>
+                            <zone h='76594' id='16' type-v2='layout-basic' w='98400' x='800' y='13156'>
+                              <zone h='16405' id='12' param='horz' type-v2='layout-flow' w='98400' x='800' y='13156'>
+                                <zone h='16405' id='7' type-v2='layout-basic' w='98400' x='800' y='13156'>
+                                  <zone h='16405' id='3' name='Net Revenue' w='27089' x='800' y='13156'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#000000' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='16405' id='5' name='Number of Orders' w='23544' x='51441' y='13156'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#000000' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='16405' id='10' name='AOV' w='24215' x='74985' y='13156'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#000000' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                  <zone h='16405' id='24' name='Return Rate' w='23552' x='27889' y='13156'>
+                                    <zone-style>
+                                      <format attr='border-color' value='#444444' />
+                                      <format attr='border-style' value='none' />
+                                      <format attr='border-width' value='0' />
+                                      <format attr='margin' value='4' />
+                                    </zone-style>
+                                  </zone>
+                                </zone>
+                              </zone>
+                              <zone h='60189' id='15' name='Month-Over-Month and Revenue' w='98400' x='800' y='29561'>
+                                <zone-style>
+                                  <format attr='border-color' value='#000000' />
+                                  <format attr='border-style' value='none' />
+                                  <format attr='border-width' value='0' />
+                                  <format attr='margin' value='4' />
+                                </zone-style>
+                              </zone>
+                            </zone>
+                          </zone>
+                          <zone h='7313' id='19' param='horz' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                            <zone forceUpdate='true' h='7313' id='20' type-v2='text' w='98400' x='800' y='1000'>
+                              <formatted-text>
+                                <run bold='true' fontalignment='1' fontcolor='#ffffff' fontname='Tableau Medium' fontsize='20'>EXECUTIVE DASHBOARD</run>
+                              </formatted-text>
+                              <zone-style>
+                                <format attr='border-color' value='#000000' />
+                                <format attr='border-style' value='none' />
+                                <format attr='border-width' value='0' />
+                                <format attr='margin' value='4' />
+                                <format attr='background-color' value='#26797a' />
+                              </zone-style>
+                            </zone>
+                          </zone>
+                          <zone h='4843' id='43' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:year:ok]' type-v2='filter' values='database' w='32499' x='800' y='8313'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                          <zone h='4843' id='46' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:Calculation_1870275205603328:nk]' type-v2='filter' values='database' w='33301' x='33299' y='8313'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                          <zone h='4843' id='49' name='Month-Over-Month and Revenue' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[none:country:nk]' type-v2='filter' values='database' w='32600' x='66600' y='8313'>
+                            <zone-style>
+                              <format attr='border-color' value='#444444' />
+                              <format attr='border-style' value='none' />
+                              <format attr='border-width' value='0' />
+                              <format attr='margin' value='4' />
+                            </zone-style>
+                          </zone>
+                        </zone>
+                      </zone>
+                      <zone forceUpdate='true' h='9250' id='28' type-v2='text' w='98400' x='800' y='89750'>
+                        <formatted-text>
+                          <run bold='true' fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>NOTE</run>
+                          <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>: Revenue was up during the autumn run-up to Christmas</run>
+                          <run>Æ&#10;</run>
+                          <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>December 2010 doesn&apos;t count because it was the only month in 2010 and December 2011 is a partial month; that&apos;s why we see the drop.</run>
+                        </formatted-text>
+                        <zone-style>
+                          <format attr='border-color' value='#444444' />
+                          <format attr='border-style' value='none' />
+                          <format attr='border-width' value='0' />
+                          <format attr='margin' value='4' />
+                        </zone-style>
+                      </zone>
+                    </zone>
+                  </zone>
+                </zone>
+              </zone>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='1250' minheight='1250' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='40' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98000' id='39' param='vert' type-v2='layout-flow' w='98400' x='800' y='1000'>
+                <zone forceUpdate='true' h='7748' id='20' type-v2='text' w='98400' x='800' y='1000'>
+                  <formatted-text>
+                    <run bold='true' fontalignment='1' fontcolor='#ffffff' fontname='Tableau Medium' fontsize='20'>EXECUTIVE DASHBOARD</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                    <format attr='background-color' value='#26797a' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='147' h='19374' id='3' is-fixed='true' name='Net Revenue' w='27094' x='800' y='13875'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='147' h='19374' id='24' is-fixed='true' name='Return Rate' w='23550' x='27894' y='13875'>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='147' h='19374' id='5' is-fixed='true' name='Number of Orders' w='23547' x='51444' y='13875'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='147' h='19374' id='10' is-fixed='true' name='AOV' w='24209' x='74991' y='13875'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='61749' id='15' is-fixed='true' name='Month-Over-Month and Revenue' w='98400' x='800' y='33249'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='4002' id='28' type-v2='text' w='98400' x='800' y='94998'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>NOTE</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>: Revenue was up during the autumn run-up to Christmas</run>
+                    <run>Æ&#10;</run>
+                    <run fontcolor='#000000' fontname='Benton Sans Book' fontsize='8'>December 2010 doesn&apos;t count because it was the only month in 2010 and December 2011 is a partial month; that&apos;s why we see the drop.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#444444' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+                <format attr='background-color' value='#f3faf9' />
               </zone-style>
             </zone>
           </zones>
@@ -1339,7 +2080,7 @@
       <simple-id uuid='{8BB1A857-1E7B-447B-B175-28B0D334CF20}' />
     </dashboard>
   </dashboards>
-  <windows source-height='44'>
+  <windows saved-dpi-scale-factor='1.5' source-height='44'>
     <window class='worksheet' name='Net Revenue'>
       <cards>
         <edge name='left'>
@@ -1362,7 +2103,6 @@
         </edge>
       </cards>
       <viewpoint>
-        <zoom type='entire-view' />
         <floating-toolbar-visibility value='2' />
         <default-map-tool-selection tool='2' />
       </viewpoint>
@@ -1389,9 +2129,6 @@
           </strip>
         </edge>
       </cards>
-      <viewpoint>
-        <zoom type='entire-view' />
-      </viewpoint>
       <simple-id uuid='{62691EED-351B-4120-8182-DACCEA784DDE}' />
     </window>
     <window class='worksheet' name='Return Values'>
@@ -1415,9 +2152,6 @@
           </strip>
         </edge>
       </cards>
-      <viewpoint>
-        <zoom type='entire-view' />
-      </viewpoint>
       <simple-id uuid='{8BEE7039-61B4-4B22-80B7-5A03F9291623}' />
     </window>
     <window class='worksheet' name='Number of Orders'>
@@ -1441,9 +2175,6 @@
           </strip>
         </edge>
       </cards>
-      <viewpoint>
-        <zoom type='entire-view' />
-      </viewpoint>
       <simple-id uuid='{A4EAE5CA-129F-4422-A17D-7785FE6711BE}' />
     </window>
     <window class='worksheet' name='AOV'>
@@ -1467,9 +2198,6 @@
           </strip>
         </edge>
       </cards>
-      <viewpoint>
-        <zoom type='entire-view' />
-      </viewpoint>
       <simple-id uuid='{D8AE4480-060D-4CB3-BDE6-8CBFE6D60FA2}' />
     </window>
     <window class='worksheet' name='Month-Over-Month and Revenue'>
@@ -1492,15 +2220,10 @@
             <card type='title' />
           </strip>
         </edge>
-        <edge name='right'>
-          <strip size='160'>
-            <card pane-specification-id='3' param='[federated.1q5v4jw1kycpb611coa6s1a84d6l].[:Measure Names]' type='color' />
-          </strip>
-        </edge>
       </cards>
       <simple-id uuid='{1A6CD753-81EF-4588-BE40-51A315B28BA1}' />
     </window>
-    <window class='dashboard' maximized='true' name='Executive Dashboard'>
+    <window class='dashboard' name='Executive Dashboard'>
       <viewpoints>
         <viewpoint name='AOV'>
           <zoom type='entire-view' />
@@ -1514,9 +2237,33 @@
         <viewpoint name='Number of Orders'>
           <zoom type='entire-view' />
         </viewpoint>
+        <viewpoint name='Return Rate'>
+          <zoom type='entire-view' />
+        </viewpoint>
       </viewpoints>
       <active id='-1' />
       <simple-id uuid='{72994137-AD01-46BD-A108-CDF581826D3C}' />
+    </window>
+    <window class='dashboard' name='Customer Dashboard'>
+      <viewpoints>
+        <viewpoint name='AOV'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Active Customer'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Month-Over-Month and Revenue'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Number of Orders'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Revenue per Customer'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{B696D573-5522-4936-AAF4-EC0ED8F03FBE}' />
     </window>
     <window class='worksheet' name='Return Rate'>
       <cards>
@@ -1539,10 +2286,76 @@
           </strip>
         </edge>
       </cards>
-      <viewpoint>
-        <zoom type='entire-view' />
-      </viewpoint>
       <simple-id uuid='{66A477D2-50FA-4EFB-882F-0CA4305AFCCB}' />
+    </window>
+    <window class='worksheet' name='Active Customer'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0C61F3AA-32CD-430A-9D19-2C564AAEEA41}' />
+    </window>
+    <window class='worksheet' name='Revenue per Customer'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{AA2A4840-4CC4-4CD9-AF10-D04FD5276CD0}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Repeating Customers'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{021A4A2C-3E73-4C3B-8AE6-69E5DE3F1685}' />
     </window>
   </windows>
 </workbook>
